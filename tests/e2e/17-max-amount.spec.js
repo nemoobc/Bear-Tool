@@ -148,7 +148,17 @@ test.describe('MAX amount', () => {
     for (let i = 0; i < 30; i++) {
       value = await page.inputValue('#sendAmount');
       if (value !== '') break;
-      if (await page.locator('#sendMaxNote.show').count() > 0) break;
+      if (await page.locator('#sendMaxNote.show').count() > 0) {
+        // The note and the field are written in the same resolveMax tick, but
+        // Playwright's two reads are separate round-trips: on Termux the note
+        // became visible BEFORE this iteration's inputValue returned, so the
+        // loop broke with value="" while the DOM already held 0.01 (measured
+        // 2026-11-27: note="Leaves 0.000136 ETH for fees", shown="0.01").
+        // Re-read once, then keep the old behaviour: an empty field with a
+        // visible note is a refusal and must surface that note in the error.
+        value = await page.inputValue('#sendAmount');
+        break;
+      }
       await page.waitForTimeout(500);
     }
     if (value === '') {
