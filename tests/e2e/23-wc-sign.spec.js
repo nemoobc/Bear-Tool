@@ -104,6 +104,11 @@ test.describe('WalletConnect sign requests', () => {
         { topic: session.topic, chainId: 'eip155:1', request: { method: 'personal_sign', params: [MSG, account] } },
         { timeout: 60_000 },
       );
+      // Playwright fails a test on ANY unhandled rejection in the test process,
+      // even one handled a few lines later. A WalletConnect request can reject
+      // (relay/wallet) while the test is still waiting for its sheet, so attach
+      // a no-op handler at creation; the awaits below still see the rejection.
+      signP.catch(() => {});
       await expect(page.locator('.tx-confirm .question')).toContainText('Sign message', { timeout: 30_000 });
       await expect(page.locator('.tx-detail')).toContainText(account.slice(0, 6), { timeout: 10_000 });
       await appClick(page, '#confirmYes');
@@ -128,6 +133,7 @@ test.describe('WalletConnect sign requests', () => {
         },
         { timeout: 60_000 },
       );
+      typedP.catch(() => {}); // same unhandled-rejection guard as personal_sign
       await expect(page.locator('.tx-confirm .question')).toContainText('Sign typed data', { timeout: 30_000 });
       await appClick(page, '#confirmYes');
       const typedSig = await typedP;
@@ -147,6 +153,7 @@ test.describe('WalletConnect sign requests', () => {
         },
         { timeout: 60_000 },
       );
+      txRejectP.catch(() => {}); // decline below is the expected rejection
       await expect(page.locator('.tx-confirm .question')).toContainText('Send transaction', { timeout: 30_000 });
       await expect(page.locator('.tx-detail')).toContainText('0xcdcd', { timeout: 10_000 });
       await appClick(page, '#confirmNo');
