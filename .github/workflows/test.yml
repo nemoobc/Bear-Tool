@@ -19,11 +19,23 @@ jobs:
     # 38898501268 taught a third shape of the same lesson: a 300s-capped
     # runtime test timed out, its still-pending body kept the file process
     # (and its anvil) alive, `npm test` never exited, and the backstop then
-    # killed the job after 39 minutes of silence. Two fixes: the suite
-    # scripts now carry `--test-force-exit` (once every test has reported,
+    # killed the job after 39 minutes of silence. Two fixes at the time: the
+    # suite scripts carried `--test-force-exit` (once every test has reported,
     # the runner leaves — a pending body can no longer hold the job), and
     # the three compiler+anvil runtime proofs moved to their own serialized
     # step where their wasm compiles stop starving each other.
+    #
+    # 2026-12-14 removed that flag from `npm test` again, because it eats
+    # verdicts: with concurrency > 1 the parent force-exits before the child
+    # report streams drain, so a green run can report FEWER tests than ran
+    # (nodejs/node#64833; fix #64857/#64875 still open on 2026-12-14). Local
+    # proof: one run of this exact suite printed `tests 1698` where the real
+    # total is 1707 — six tests gone, `fail 0`, exit 0. Silent loss is worse
+    # than a loud hang, so the anti-hang bound moved here: `timeout 900` on
+    # the step below turns a stuck runner into a red X in 15 minutes instead
+    # of a 39-minute hostage situation. `test:runtime` keeps the flag — it
+    # pins --test-concurrency=1 (the loss needs > 1) and its three proofs are
+    # grepped by name, so a dropped report line cannot pass unnoticed.
     #
     # Was 20. The M9 proxy-runtime test legitimately needs ~184s of wasm solc
     # compile plus real anvil deploys (measured on a phone), and a GitHub runner
@@ -73,7 +85,11 @@ jobs:
         run: |
           set -o pipefail
           echo "=== Unit + regression suite ==="
-          npm test 2>&1 | tee /tmp/npm-test.log
+          # Hard bound instead of --test-force-exit (see the job comment): a
+          # stuck runner must become a red X in minutes, never a silent green
+          # and never a 39-minute hostage situation.
+          timeout 900 npm test 2>&1 | tee /tmp/npm-test.log || {
+            echo "::error::npm test did not finish inside 900s (stuck runner?)"; exit 1; }
           # Fail loudly: a gate that does not run is decoration.
           grep -q "fail 0" /tmp/npm-test.log || {
             echo "::error::npm test reported failures"; exit 1; }
