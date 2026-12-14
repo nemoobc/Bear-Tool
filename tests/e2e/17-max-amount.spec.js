@@ -86,6 +86,11 @@ async function seedAndReenter(page, { native } = {}) {
   if (native !== undefined) await forkSetBalance(native);
   await page.waitForTimeout(400);
   await appClick(page, '.nav-item[data-view="dashboard"]');
+  // Clicking the nav item is not the same as the view being active. Without
+  // this wait the next line raced a still-hidden dashboard: openSendView then
+  // had no quick-action button to click and threw "no boundingBox for
+  // .quick-action-btn[data-view=send]" (local run 2026-12-14, Termux).
+  await expect(page.locator('#view-dashboard')).toHaveClass(/active/);
   await openSendView(page);
   await page.waitForFunction(() => {
     const sel = document.querySelector('#sendToken');
@@ -302,7 +307,14 @@ test.describe('MAX amount', () => {
 
   test('bridge has a MAX button at all', async ({ page }) => {
     await appClick(page, '.nav-item[data-view="swap"]');
+    // The chooser only opens on the SECOND click while #view-swap is active
+    // (bindNav checks onSwapSide). On a slow renderer the first click's view
+    // switch had not landed yet, so the second click just re-ran switchView
+    // and #chooseBridge never existed (local run 2026-12-14, no boundingBox).
+    // 03-nav already waits here; this spec must too.
+    await expect(page.locator('#view-swap')).toHaveClass(/active/);
     await appClick(page, '.nav-item[data-view="swap"]');
+    await expect(page.locator('#chooseBridge')).toBeVisible();
     await appClick(page, '#chooseBridge');
       await page.waitForSelector('.pct-max[data-bridge-pct="100"]', { timeout: 10_000 });
       await expect(page.locator('.pct-max[data-bridge-pct="100"]')).toBeVisible();
