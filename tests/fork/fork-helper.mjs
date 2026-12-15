@@ -70,20 +70,28 @@ export const FORK_NETWORKS = {
   'base-sepolia':     { chainId: 84532, rpc: 'https://sepolia.base.org',                     type: 'testnet' },
   'bsc-testnet':      { chainId: 97,    rpc: 'https://data-seed-prebsc-1-s1.binance.org:8545', type: 'testnet' },
   // 2026-10-10: the remaining 11 mainnets, so the fork matrix covers every
-  // chain the app ships (17 mainnet + 6 testnet). Every endpoint answered
+  // chain the app ships (15 mainnet + 6 testnet since 2026-12-15: zkSync Era
+  // never forkable — monument below — and Blast shut down 2026-11-04 —
+  // monument below). Every endpoint answered
   // eth_chainId with the right id the same day (probe: 11/11); the address
   // tables below were probed with eth_getCode + symbol() after — three rounds
   // of remembered addresses came back with the WRONG contract (one character
   // off on gnosis WETH, a non-existent linea/mantle trio), which is why every
   // row here was read from the app's own probe-verified POPULAR_TOKENS
   // (docs/research/bridge-tokens-2026-10-05.md) and re-probed before landing.
-  avalanche:   { chainId: 43114, rpc: 'https://api.avax.network/ext/bc/C/rpc',             type: 'mainnet' },
+  avalanche:   { chainId: 43114, rpc: 'https://api.avax.network/ext/bc/C/rpc', alts: ['https://avalanche-c-chain.publicnode.com', 'https://avalanche.drpc.org'], type: 'mainnet' },
   gnosis:      { chainId: 100,   rpc: 'https://rpc.gnosischain.com',                        type: 'mainnet' },
   celo:        { chainId: 42220, rpc: 'https://forno.celo.org',                             type: 'mainnet' },
   sonic:       { chainId: 146,   rpc: 'https://rpc.soniclabs.com',                          type: 'mainnet' },
   linea:       { chainId: 59144, rpc: 'https://rpc.linea.build',                            type: 'mainnet' },
   scroll:      { chainId: 534352, rpc: 'https://rpc.scroll.io',                             type: 'mainnet' },
-  blast:       { chainId: 81457, rpc: 'https://rpc.blast.io',                               type: 'mainnet' },
+  // blast (chain 81457) is DELIBERATELY absent — the chain itself is GONE:
+  // Blast announced shutdown 2026-11-04 and every public RPC died with it.
+  // Probe 2026-12-15: rpc.blast.io EMPTY (fetch failed), blastapi answers
+  // "Blast API is no longer available", chainlist's 8 endpoints all dead.
+  // CI run 49273997014 attempts 1–2 both died here (fetch failed → anvil
+  // never booted → hook timeouts → 25-minute job cap twice). Same monument
+  // shape as zksync below: a fork test needs a live upstream, and none exists.
   mantle:      { chainId: 5000,  rpc: 'https://rpc.mantle.xyz',                             type: 'mainnet' },
   // zksync (chain 324) is DELIBERATELY absent — anvil cannot fork Era, ever:
   // "unsupported fork network for chain 324: Anvil's EVM backend cannot

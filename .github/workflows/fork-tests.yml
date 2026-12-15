@@ -1,10 +1,13 @@
 name: Onchain Fork Tests (Anvil)
 
 # Real on-chain transactions against an anvil fork of every network the app
-# ships: all 17 mainnets (Ethereum, BSC, Polygon, Arbitrum, OP, Base,
-# Avalanche, Gnosis, Celo, Sonic, Linea, Scroll, Blast, Mantle, zkSync Era,
+# ships that still EXISTS: 15 of the 17 mainnets (Ethereum, BSC, Polygon,
+# Arbitrum, OP, Base, Avalanche, Gnosis, Celo, Sonic, Linea, Scroll, Mantle,
 # Unichain, World Chain) + all 6 testnets (Sepolia, Amoy, Arbitrum Sepolia,
-# OP Sepolia, Base Sepolia, BSC Testnet). Each job forks the network from a
+# OP Sepolia, Base Sepolia, BSC Testnet). Two of the app's mainnets are out
+# of the matrix: zkSync Era (anvil refuses EraVM) and Blast (the chain shut
+# down 2026-11-04 — every public RPC is gone; monument in
+# tests/fork/fork-helper.mjs). Each job forks the network from a
 # public RPC and runs the fork suite: deploy ERC-20/721/1155, native +
 # ERC-20 send, swap via verified router, approval lifecycle, EIP-7702
 # delegation (skips honestly if unsupported). "Bergiliran": max-parallel 4
@@ -20,11 +23,13 @@ jobs:
   fork:
     name: Fork ${{ matrix.network }}
     runs-on: ubuntu-latest
-    # 25 — the value 22 chains are proven in: every surviving chain lands in
-    # 10–20, and the only job that ever hit the cap was zksync, now REMOVED
-    # (anvil refuses EraVM outright: "unsupported fork network for chain 324
-    # … use `anvil-zksync`" — anvil 1.8.3-dev, local probe 2026-10-10 + six
-    # CI runs; monument in tests/fork/fork-helper.mjs).
+    # 25 — the value 21 chains are proven in: every surviving chain lands in
+    # 10–20, and the only jobs that ever hit the cap were zksync (anvil refuses
+    # EraVM outright: "unsupported fork network for chain 324 … use
+    # `anvil-zksync`" — anvil 1.8.3-dev, local probe 2026-10-10 + six CI runs)
+    # and blast (chain shut down 2026-11-04, all RPCs dead — run 49273997014
+    # attempts 1–2, 25-minute cap twice). Both are REMOVED; monuments in
+    # tests/fork/fork-helper.mjs.
     timeout-minutes: 25
     strategy:
       fail-fast: false
@@ -43,7 +48,6 @@ jobs:
           - sonic
           - linea
           - scroll
-          - blast
           - mantle
           - unichain
           - worldchain
