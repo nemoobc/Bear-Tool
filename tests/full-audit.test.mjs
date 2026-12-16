@@ -361,7 +361,12 @@ const NETWORKS = [
   { name: 'OP Mainnet',       chainId: 10,       rpcs: ['https://mainnet.optimism.io', 'https://rpc.ankr.com/optimism', 'https://optimism.llamarpc.com', 'https://optimism.drpc.org'], minBlock: 100000000 },
   { name: 'Base',             chainId: 8453,     rpcs: ['https://mainnet.base.org', 'https://base.llamarpc.com'], minBlock: 10000000 },
   { name: 'Sepolia',          chainId: 11155111, rpcs: ['https://rpc.sepolia.org', 'https://sepolia.gateway.tenderly.co', 'https://ethereum-sepolia-rpc.publicnode.com'], minBlock: 5000000 },
-  { name: 'Polygon Amoy',     chainId: 80002,    rpcs: ['https://polygon-amoy-rpc.publicnode.com', 'https://rpc.ankr.com/polygon_amoy', 'https://rpc-amoy.polygon.technology', 'https://polygon-amoy.drpc.org'], minBlock: 1000000 },
+  // 2026-12-16: the four original Amoy endpoints all died at once (publicnode
+  // empty, ankr unauthorized, official fetch failed, drpc timeout) and took
+  // the whole Full Audit job down with them. The two endpoints below answered
+  // eth_chainId 0x13882 the same hour; live ones go FIRST so a dead tail costs
+  // seconds, not the 4×15s timeout the old order paid before failing.
+  { name: 'Polygon Amoy',     chainId: 80002,    rpcs: ['https://polygon-amoy-bor-rpc.publicnode.com', 'https://80002.rpc.thirdweb.com', 'https://polygon-amoy-rpc.publicnode.com', 'https://rpc.ankr.com/polygon_amoy', 'https://rpc-amoy.polygon.technology', 'https://polygon-amoy.drpc.org'], minBlock: 1000000 },
   { name: 'Arbitrum Sepolia', chainId: 421614,   rpcs: ['https://sepolia-rollup.arbitrum.io/rpc', 'https://arbitrum-sepolia-rpc.publicnode.com'], minBlock: 1000000 },
   { name: 'OP Sepolia',       chainId: 11155420, rpcs: ['https://sepolia.optimism.io', 'https://optimism-sepolia-rpc.publicnode.com'], minBlock: 1000000 },
   { name: 'Base Sepolia',     chainId: 84532,    rpcs: ['https://sepolia.base.org', 'https://base-sepolia-rpc.publicnode.com'], minBlock: 1000000 },
