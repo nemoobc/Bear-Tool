@@ -128,7 +128,7 @@ export function renderSecurityCenter(container) {
       <h4 class="sec-h">${t('set.verifykey.h4')}</h4>
       <p class="small dim">${t('set.verifykey.hint')}</p>
       <div class="sec-keys-row" style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px">
-        <input id="secEtherscanKey" type="password" autocomplete="off" spellcheck="false"
+        <input id="secEtherscanKey" type="password" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false"
                placeholder="${t('set.verifykey.ph')}" aria-label="${t('set.verifykey.ph')}"
                class="input" style="flex:1;min-width:0;width:auto;padding:8px 10px" />
         <button class="btn btn-sm btn-primary" id="secEtherscanSave">${t('set.verifykey.save')}</button>

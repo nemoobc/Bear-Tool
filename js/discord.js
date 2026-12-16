@@ -480,7 +480,7 @@ function connectHtml(note = '') {
       <hr class="discord-hr">
       <div class="field">
         <label for="discordToken">Or paste a user token</label>
-        <input class="input mono" id="discordToken" type="password" autocomplete="off" placeholder="token (keeps this device only)">
+        <input class="input mono" id="discordToken" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off" placeholder="token (keeps this device only)">
         <div class="small dim">Get it: Discord in a browser → F12 → Network → any <span class="mono">/api/v10/…</span> request → request headers → copy the raw <b>Authorization</b> value — no “Bearer ”, no quotes.</div>
       </div>
       <button type="button" class="btn" id="btnDiscordConnect">Connect with token</button>

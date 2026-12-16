@@ -569,7 +569,7 @@ export function promptPassword(title = 'Enter password') {
       <h2>🔒 ${escapeHtml(title)}</h2>
       <div class="field">
         <label for="pwInput">Password</label>
-        <input class="input" id="pwInput" type="password">
+        <input class="input" id="pwInput" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
       </div>
       <div>
         <button class="btn btn-ghost btn-block" id="pwCancel">Cancel</button>

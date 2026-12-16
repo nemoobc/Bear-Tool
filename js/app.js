@@ -1306,7 +1306,7 @@ function showUnlockModal() {
       <div class="question">${escapeHtml(t('unlock.title'))}</div>
       <div class="field">
         <label for="unlockPw">Password</label>
-        <input class="input" id="unlockPw" type="password">
+        <input class="input" id="unlockPw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
       </div>
       <button class="btn btn-primary btn-block" id="unlockBtn">${escapeHtml(t('unlock.button'))}</button>
     </div>
@@ -1344,11 +1344,11 @@ function showCreateModal() {
     </div>
     <div class="field">
       <label for="createPw">Password (min 8 chars)</label>
-      <input class="input" id="createPw" type="password">
+      <input class="input" id="createPw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
     </div>
     <div class="field">
       <label for="createPw2">Repeat password</label>
-      <input class="input" id="createPw2" type="password">
+      <input class="input" id="createPw2" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
     </div>
     <div class="danger-box">⚠️ You will see your seed phrase ONCE. Write it down. Anyone with it controls your funds.</div>
     <button class="btn btn-primary btn-block btn-lg" id="createBtn">Create</button>
@@ -1498,7 +1498,7 @@ function showImportModal() {
     </div>
     <div class="field">
       <label for="importPw">New password</label>
-      <input class="input" id="importPw" type="password">
+      <input class="input" id="importPw" type="password" autocapitalize="off" autocorrect="off" spellcheck="false" autocomplete="off">
     </div>
     <div class="danger-box">⚠️ Never import a seed phrase on a website you don't trust. This tool is 100% client-side.</div>
     <button class="btn btn-primary btn-block btn-lg" id="importBtn">Import</button>
