@@ -79,7 +79,14 @@ export const FORK_NETWORKS = {
   // off on gnosis WETH, a non-existent linea/mantle trio), which is why every
   // row here was read from the app's own probe-verified POPULAR_TOKENS
   // (docs/research/bridge-tokens-2026-10-05.md) and re-probed before landing.
-  avalanche:   { chainId: 43114, rpc: 'https://api.avax.network/ext/bc/C/rpc', alts: ['https://avalanche-c-chain.publicnode.com', 'https://avalanche.drpc.org'], type: 'mainnet' },
+  // 2026-12-16: api.avax.network sits behind Cloudflare and intermittently
+  // rate-limits GitHub runner IPs (error 1015, HTML instead of JSON) — three
+  // separate fork runs died on it (attempts 1–2 of run 49273997014, run
+  // 49717688333 where the pin query slipped through and the fork then stalled
+  // mid-test: estimateGas revert + deployment receipt 45s×3). publicnode was
+  // the failover that carried 48 tests green in run 49440180542, so it takes
+  // the primary slot and the Cloudflare-fronted endpoint demotes to an alt.
+  avalanche:   { chainId: 43114, rpc: 'https://avalanche-c-chain.publicnode.com', alts: ['https://api.avax.network/ext/bc/C/rpc', 'https://avalanche.drpc.org'], type: 'mainnet' },
   gnosis:      { chainId: 100,   rpc: 'https://rpc.gnosischain.com', alts: ['https://gnosis-rpc.publicnode.com', 'https://gnosis.drpc.org'], type: 'mainnet' },
   celo:        { chainId: 42220, rpc: 'https://forno.celo.org',                             type: 'mainnet' },
   sonic:       { chainId: 146,   rpc: 'https://rpc.soniclabs.com',                          type: 'mainnet' },
