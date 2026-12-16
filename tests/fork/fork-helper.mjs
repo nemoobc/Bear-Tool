@@ -80,7 +80,7 @@ export const FORK_NETWORKS = {
   // row here was read from the app's own probe-verified POPULAR_TOKENS
   // (docs/research/bridge-tokens-2026-10-05.md) and re-probed before landing.
   avalanche:   { chainId: 43114, rpc: 'https://api.avax.network/ext/bc/C/rpc', alts: ['https://avalanche-c-chain.publicnode.com', 'https://avalanche.drpc.org'], type: 'mainnet' },
-  gnosis:      { chainId: 100,   rpc: 'https://rpc.gnosischain.com',                        type: 'mainnet' },
+  gnosis:      { chainId: 100,   rpc: 'https://rpc.gnosischain.com', alts: ['https://gnosis-rpc.publicnode.com', 'https://gnosis.drpc.org'], type: 'mainnet' },
   celo:        { chainId: 42220, rpc: 'https://forno.celo.org',                             type: 'mainnet' },
   sonic:       { chainId: 146,   rpc: 'https://rpc.soniclabs.com',                          type: 'mainnet' },
   linea:       { chainId: 59144, rpc: 'https://rpc.linea.build',                            type: 'mainnet' },
