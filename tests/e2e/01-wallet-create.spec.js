@@ -83,6 +83,12 @@ test.describe('Wallet create', () => {
   });
 
   test('tab close + expired session → read-only → unlock modal → wrong then right password', async ({ page }) => {
+    // Termux budget: the create flow alone ate 41.5s before the wrong-password
+    // click, and that appClick's own 3s click-timeout + fallback pushed past the
+    // 45s default — the test died mid-appClick (trace: call@375 error → call@429
+    // bounding box at 44.8s) before the toast expect ever started. Same shape as
+    // 18-dapp-browser.spec.js: lift the cap for the long end-to-end flow.
+    test.setTimeout(90_000);
     await gotoApp(page);
     await skipIntro(page);
     await createWallet(page);
